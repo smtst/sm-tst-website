@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SM TST – Desktop App for Windows</title>
+<meta name="description" content="SM TST is the SolarMax Technical Support Team desktop app for case tracking, tasks, logs, lab units and reports. Download the Windows installer.">
+<link rel="icon" href="logo.png">
+<style>
+/* ===== EASY SETTINGS: edit the values in the <script> at the bottom (DOWNLOAD_URL, VERSION, RELEASE_DATE, SIZE) ===== */
+:root{--tx:#0f2a3a;--mu:#47627a;--card:rgba(255,255,255,.34);--bd:rgba(255,255,255,.6)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;
+ background:radial-gradient(900px 500px at 15% -10%,#5fc3e8 0,transparent 60%),radial-gradient(800px 500px at 100% 20%,#2f7fb0 0,transparent 55%),linear-gradient(160deg,#0b5a85,#0a3f63 60%,#08304d);background-color:#08304d;background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:24px;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 40px rgba(4,30,48,.3)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:20px;letter-spacing:.5px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:12px}
+.brand small{display:block;font-weight:500;font-size:12px;opacity:.85;letter-spacing:0}
+nav a{color:#e6f4fa;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{text-decoration:underline}
+.hero{padding:34px 28px;margin-top:8px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;color:#fff}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+.hero p{margin:0 0 20px;font-size:18px;color:#dff1fa;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0a3f63;font-weight:700;font-size:18px;padding:14px 26px;border-radius:99px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.34)}
+.btn svg{width:22px;height:22px}
+.meta{margin-top:14px;font-size:14px;color:#cfe7f3}
+.panel{background:rgba(255,255,255,.88);color:var(--tx);border-radius:18px;padding:20px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.panel dt{color:var(--mu)}.panel dd{margin:0;font-weight:600}
+section{margin-top:26px}
+h2{color:#fff;font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{padding:18px;color:#fff}
+.card b{display:block;margin:6px 0 4px;font-size:17px}.card span{color:#d6ecf7;font-size:15px}
+.ic{font-size:26px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;padding:16px 18px 16px 62px;position:relative;color:#fff}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#fff;color:#0a3f63;font-weight:800;display:grid;place-items:center}
+ol.steps b{display:block}ol.steps span{color:#d6ecf7;font-size:15px}
+.note{padding:16px 18px;color:#fff;font-size:15px}.note b{color:#fff}
+details{padding:14px 18px;color:#fff;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:#d6ecf7;font-size:15px}
+footer{margin:34px 0 26px;text-align:center;color:#cfe7f3;font-size:14px}
+footer a{color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 18px}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <a class="brand" href="#top"><img src="logo.png" alt="SM TST logo"><span>SM TST<small>SolarMax Technical Support Team</small></span></a>
+  <nav><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a></nav>
+ </header>
+
+ <main id="top">
+  <div class="hero glass">
+   <div>
+    <h1>SM TST for Windows</h1>
+    <p>Track cases, tasks, logs, lab units and reports in one place. Built for the SolarMax Technical Support Team.</p>
+    <a class="btn" id="dl" href="#">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+     Download Desktop App
+    </a>
+    <div class="meta" id="meta"></div>
+   </div>
+   <div class="panel">
+    <h3>Download details</h3>
+    <dl>
+     <dt>Version</dt><dd id="v"></dd>
+     <dt>Release date</dt><dd id="rd"></dd>
+     <dt>File size</dt><dd id="sz"></dd>
+     <dt>Works on</dt><dd>Windows 10 / 11 (64-bit)</dd>
+     <dt>File</dt><dd>Setup installer (.exe)</dd>
+    </dl>
+   </div>
+  </div>
+
+  <section id="features">
+   <h2>What is inside</h2>
+   <div class="grid">
+    <div class="card glass"><div class="ic">📦</div><b>Cases</b><span>Inverter and battery cases with status, tried updates, issue and testing structure, and Excel export.</span></div>
+    <div class="card glass"><div class="ic">📝</div><b>Tasks &amp; Log</b><span>Daily work log, progress reports, and issue &amp; solution reports with matching previous solutions.</span></div>
+    <div class="card glass"><div class="ic">🧪</div><b>Lab Unit</b><span>Inverter and battery units with serial numbers, accessories and status.</span></div>
+    <div class="card glass"><div class="ic">📊</div><b>Dashboard &amp; reports</b><span>Clear charts, bell notifications, and Print / PDF / Word / Excel output.</span></div>
+   </div>
+  </section>
+
+  <section id="install">
+   <h2>How to install</h2>
+   <ol class="steps">
+    <li class="glass"><b>Download the installer</b><span>Press the Download Desktop App button above and save the file.</span></li>
+    <li class="glass"><b>Run the setup</b><span>Double-click the downloaded file. If Windows shows a blue "Windows protected your PC" box, click <b style="display:inline">More info</b>, then <b style="display:inline">Run anyway</b>.</span></li>
+    <li class="glass"><b>Accept the License Agreement</b><span>Read the terms and click I Agree, then follow the steps and finish.</span></li>
+    <li class="glass"><b>Open SM TST</b><span>Start it from the desktop shortcut or the Start menu.</span></li>
+   </ol>
+  </section>
+
+  <section>
+   <div class="note glass"><b>Internal use.</b> This software is licensed for authorized internal technical support, testing, case tracking and reporting use by the SolarMax Technical Support Team. Unauthorized copying, redistribution or external sharing is not permitted. Please keep regular backups of your data.</div>
+  </section>
+
+  <section id="faq">
+   <h2>FAQ</h2>
+   <details class="glass"><summary>Why does Windows show "Unknown publisher"?</summary><p>The installer is not code-signed yet, so Windows SmartScreen shows a warning for any new app. Use More info &rarr; Run anyway if you downloaded it from this page.</p></details>
+   <details class="glass"><summary>Will an update remove my data?</summary><p>Installing a newer setup over the old one updates the app. Still, always take a backup from Settings first.</p></details>
+   <details class="glass"><summary>Does it work on Mac or phone?</summary><p>Not at the moment. This download is for Windows 10 / 11 (64-bit) only.</p></details>
+  </section>
+ </main>
+
+ <footer>
+  &copy; <span id="yr"></span> SolarMax Technical Support Team &middot; SM TST <span id="fv"></span>
+ </footer>
+</div>
+
+<script>
+/* ===== UPDATE THESE FOUR LINES FOR EVERY NEW RELEASE ===== */
+const DOWNLOAD_URL = "https://github.com/smtst/sm-tst-website/releases/latest/download/SM-TST-Setup.exe";
+const VERSION      = "1.0.0";
+const RELEASE_DATE = "November 29, 2026";
+const SIZE         = "about 80 MB";
+/* ========================================================= */
+const $=id=>document.getElementById(id);
+$('dl').href=DOWNLOAD_URL;
+$('v').textContent=VERSION;$('rd').textContent=RELEASE_DATE;$('sz').textContent=SIZE;
+$('meta').textContent='Version '+VERSION+' · '+SIZE+' · Windows 10/11';
+$('fv').textContent='v'+VERSION;$('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
